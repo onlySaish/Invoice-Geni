@@ -1,0 +1,478 @@
+.invoice-detail {
+  min-height: 100vh;
+  background: #f9fafb;
+  padding: 2rem 1rem;
+
+  @media (max-width: 640px) {
+    padding: 1rem 0.5rem;
+  }
+
+  &__container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  &__back-btn,
+  &__download-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__back-btn {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+
+    &:hover {
+      background: #f9fafb;
+      border-color: #9ca3af;
+    }
+  }
+
+  &__download-btn {
+    background: #3b82f6;
+    color: #ffffff;
+
+    &:hover {
+      background: #2563eb;
+    }
+  }
+
+  &__content {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 3rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    @media (max-width: 768px) {
+      padding: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      padding: 1rem;
+      gap: 1.5rem;
+    }
+  }
+
+  &__header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  &__company {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: flex-start;
+  }
+
+  &__company-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+  }
+
+  &__company-tagline {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+  }
+
+  &__invoice-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
+  &__invoice-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+  }
+
+  &__invoice-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #374151;
+
+    @media (max-width: 640px) {
+      align-items: flex-start;
+    }
+
+    p {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    strong {
+      color: #111827;
+    }
+  }
+
+  &__status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    &.status--paid {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    &.status--unpaid {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    &.status--pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+  }
+
+  &__client-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__bill-to {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+  }
+
+  &__client-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #374151;
+    margin: 0;
+  }
+
+  &__client-email {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+  }
+
+  &__items-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    thead {
+      background: #f9fafb;
+    }
+
+    th {
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #111827;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    td {
+      padding: 1rem;
+      color: #374151;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    // Mobile responsive: card-style layout
+    @media (max-width: 640px) {
+      thead {
+        display: none;
+      }
+
+      tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      tbody tr {
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      tbody tr td {
+        display: flex;
+        flex-direction: column;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid #e5e7eb;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        // Add labels using ::before
+        &::before {
+          content: attr(data-label);
+          font-size: 0.75rem;
+          font-weight: 600;
+          color: #6b7280;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          margin-bottom: 0.25rem;
+        }
+
+        // First column (Item)
+        &:nth-child(1)::before {
+          content: 'Item';
+        }
+
+        // Second column (Quantity)
+        &:nth-child(2)::before {
+          content: 'Quantity';
+        }
+
+        // Third column (Price)
+        &:nth-child(3)::before {
+          content: 'Price';
+        }
+
+        // Fourth column (Total)
+        &:nth-child(4)::before {
+          content: 'Total';
+        }
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 1px solid #e5e7eb;
+      }
+    }
+  }
+
+  &__total-section {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    border-top: 2px solid #e5e7eb;
+
+    @media (max-width: 640px) {
+      justify-content: stretch;
+    }
+  }
+
+  &__total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    min-width: 250px;
+
+    @media (max-width: 640px) {
+      width: 100%;
+      min-width: unset;
+      gap: 1rem;
+    }
+  }
+
+  &__total-label {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  &__total-amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  &__footer-text {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+    font-style: italic;
+  }
+
+  // PDF Export Mode - Fixed A4 Layout
+  &__content.pdf-export-mode {
+    width: 794px !important; // A4 width in pixels (210mm at 96 DPI)
+    max-width: 794px !important;
+    min-width: 794px !important;
+    padding: 2rem !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    gap: 1.5rem !important;
+
+    // Disable all responsive styles
+    @media (max-width: 640px) {
+      width: 794px !important;
+      max-width: 794px !important;
+      min-width: 794px !important;
+      padding: 2rem !important;
+      gap: 1.5rem !important;
+    }
+
+    // Force table to stay horizontal
+    .invoice-detail__table {
+      thead {
+        display: table-header-group !important;
+      }
+
+      tbody {
+        display: table-row-group !important;
+        flex-direction: unset !important;
+        gap: 0 !important;
+      }
+
+      tbody tr {
+        display: table-row !important;
+        flex-direction: unset !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+
+      tbody tr td {
+        display: table-cell !important;
+        flex-direction: unset !important;
+        padding: 0.75rem 1rem !important;
+        border-bottom: 1px solid #e5e7eb !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-top: none !important;
+
+        // Remove ::before labels in PDF mode
+        &::before {
+          display: none !important;
+          content: none !important;
+        }
+      }
+    }
+
+    // Force totals to stay right-aligned
+    .invoice-detail__total-section {
+      justify-content: flex-end !important;
+    }
+
+    .invoice-detail__total-row {
+      width: auto !important;
+      min-width: 250px !important;
+      gap: 2rem !important;
+    }
+
+    // Optimize spacing for PDF
+    .invoice-detail__header-section {
+      padding-bottom: 1.5rem !important;
+      gap: 1.5rem !important;
+    }
+
+    .invoice-detail__footer {
+      padding-top: 1.5rem !important;
+    }
+  }
+}
+
+// Print media query for additional PDF support
+@media print {
+  .invoice-detail__content {
+    width: 794px !important;
+    max-width: 794px !important;
+    min-width: 794px !important;
+    padding: 2rem !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    .invoice-detail__table {
+      thead {
+        display: table-header-group !important;
+      }
+
+      tbody {
+        display: table-row-group !important;
+      }
+
+      tbody tr {
+        display: table-row !important;
+      }
+
+      tbody tr td {
+        display: table-cell !important;
+
+        &::before {
+          display: none !important;
+          content: none !important;
+        }
+      }
+    }
+  }
+}
+

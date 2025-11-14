@@ -1,0 +1,53 @@
+.invoice-list {
+  min-height: 100vh;
+  background: #f9fafb;
+  padding: 2rem 1rem;
+
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  &__title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+    text-align: center;
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+
+    // Mobile: 1 column
+    @media (max-width: 640px) {
+      flex-direction: column;
+    }
+
+    // Tablet: 2 columns
+    @media (min-width: 641px) and (max-width: 1024px) {
+      > * {
+        flex: 1 1 calc(50% - 12px);
+        min-width: 280px;
+        max-width: 100%;
+        margin-bottom: 40px;
+      }
+    }
+
+    // Desktop: 3-4 columns
+    @media (min-width: 1025px) {
+      > * {
+        flex: 1 1 calc(25% - 1.125rem);
+        min-width: 280px;
+        max-width: 320px;
+      }
+    }
+  }
+}
+

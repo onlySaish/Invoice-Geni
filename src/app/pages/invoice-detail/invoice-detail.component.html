@@ -1,0 +1,80 @@
+@if (invoice) {
+  <div class="invoice-detail">
+    <div class="invoice-detail__container">
+      <div class="invoice-detail__header">
+        <button class="invoice-detail__back-btn" [routerLink]="['/']">
+          ← Back to Invoices
+        </button>
+        <button class="invoice-detail__download-btn" (click)="downloadPDF()">
+          Download PDF
+        </button>
+      </div>
+
+      <div id="invoice-content" class="invoice-detail__content">
+        <div class="invoice-detail__header-section">
+          <div class="invoice-detail__company">
+            <h1 class="invoice-detail__company-name">Invoice Geni</h1>
+            <p class="invoice-detail__company-tagline">Professional Invoice Management</p>
+          </div>
+          <div class="invoice-detail__invoice-info">
+            <h2 class="invoice-detail__invoice-title">INVOICE</h2>
+            <div class="invoice-detail__invoice-meta">
+              <p><strong>Invoice #:</strong> {{ invoice.invoiceNumber }}</p>
+              <p><strong>Date:</strong> {{ invoice.date }}</p>
+              <p><strong>Due Date:</strong> {{ invoice.dueDate }}</p>
+              <p>
+                <strong>Status:</strong>
+                <span class="invoice-detail__status" [class]="'status--' + invoice.status.toLowerCase()">
+                  {{ invoice.status }}
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="invoice-detail__client-section">
+          <div class="invoice-detail__bill-to">
+            <h3 class="invoice-detail__section-title">Bill To:</h3>
+            <p class="invoice-detail__client-name">{{ invoice.clientName }}</p>
+            <p class="invoice-detail__client-email">{{ invoice.clientEmail }}</p>
+          </div>
+        </div>
+
+        <div class="invoice-detail__items-section">
+          <table class="invoice-detail__table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of invoice.items; track item.item) {
+                <tr>
+                  <td>{{ item.item }}</td>
+                  <td>{{ item.qty }}</td>
+                  <td>₹{{ item.price.toLocaleString() }}</td>
+                  <td>₹{{ (item.qty * item.price).toLocaleString() }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="invoice-detail__total-section">
+          <div class="invoice-detail__total-row">
+            <span class="invoice-detail__total-label">Total Amount:</span>
+            <span class="invoice-detail__total-amount">₹{{ getTotalAmount().toLocaleString() }}</span>
+          </div>
+        </div>
+
+        <div class="invoice-detail__footer">
+          <p class="invoice-detail__footer-text">Thank you for your business!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+

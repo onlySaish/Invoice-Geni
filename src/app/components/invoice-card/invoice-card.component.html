@@ -1,0 +1,27 @@
+<div class="invoice-card" [routerLink]="['/invoice', invoice.id]">
+  <div class="invoice-card__header">
+    <h3 class="invoice-card__number">{{ invoice.invoiceNumber }}</h3>
+    <span class="invoice-card__status" [class]="'status--' + invoice.status.toLowerCase()">
+      {{ invoice.status }}
+    </span>
+  </div>
+  
+  <div class="invoice-card__body">
+    <div class="invoice-card__client">
+      <p class="invoice-card__client-name">{{ invoice.clientName }}</p>
+      <p class="invoice-card__client-email">{{ invoice.clientEmail }}</p>
+    </div>
+    
+    <div class="invoice-card__details">
+      <div class="invoice-card__detail-item">
+        <span class="invoice-card__label">Date:</span>
+        <span class="invoice-card__value">{{ invoice.date }}</span>
+      </div>
+      <div class="invoice-card__detail-item">
+        <span class="invoice-card__label">Amount:</span>
+        <span class="invoice-card__amount">₹{{ invoice.amount.toLocaleString() }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+

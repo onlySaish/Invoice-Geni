@@ -1,0 +1,12 @@
+<div class="invoice-list">
+  <div class="invoice-list__container">
+    <h1 class="invoice-list__title">My Invoices</h1>
+    
+    <div class="invoice-list__grid">
+      @for (invoice of invoices; track invoice.id) {
+        <app-invoice-card [invoice]="invoice"></app-invoice-card>
+      }
+    </div>
+  </div>
+</div>
+
